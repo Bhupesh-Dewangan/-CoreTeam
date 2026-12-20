@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import mongoose from "mongoose";
 import multer from "multer";
 import connectDB from "./config/db.js";
 import dotenv from "dotenv"
@@ -27,6 +28,40 @@ app.use(multer().none());
 // Routes
 app.get("/", (req, res) => {
     res.send("Server is running");
+});
+
+app.get("/api/health", (_req, res) => {
+    res.status(200).json({
+        status: "ok",
+        service: "coreteam-server",
+        timestamp: new Date().toISOString(),
+    });
+});
+
+app.get("/api/health/db", async (_req, res) => {
+    try {
+        if (mongoose.connection.readyState !== 1 || !mongoose.connection.db) {
+            res.status(503).json({
+                status: "error",
+                db: "disconnected",
+                timestamp: new Date().toISOString(),
+            });
+            return;
+        }
+        await mongoose.connection.db.admin().ping();
+        res.status(200).json({
+            status: "ok",
+            db: "connected",
+            timestamp: new Date().toISOString(),
+        });
+    } catch (err) {
+        console.error("[DB Health Check Failed]", err.message);
+        res.status(503).json({
+            status: "error",
+            db: "error",
+            timestamp: new Date().toISOString(),
+        });
+    }
 });
 app.use("/api/auth", authRoutes);
 app.use("/api/employees", employeeRoutes);

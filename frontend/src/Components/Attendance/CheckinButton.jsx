@@ -74,11 +74,10 @@ function CheckinButton({ todayRecord, onAction }) {
                 <button
                     onClick={handleAttendance}
                     disabled={loading}
-                    className={`flex items-center justify-center gap-4 px-8 py-5 rounded-2xl text-white font-medium text-lg shadow-lg transition-all active:scale-[0.98] min-w-[220px] ${
-                        isCheckedIn
+                    className={`flex items-center justify-center gap-4 px-8 py-5 rounded-2xl text-white font-medium text-lg shadow-lg transition-all active:scale-[0.98] min-w-55 ${isCheckedIn
                             ? "bg-slate-700 hover:bg-slate-800"
                             : "bg-brand-500 hover:bg-brand-600 shadow-brand-500/25"
-                    }`}
+                        }`}
                 >
                     {loading ? (
                         <Loader2Icon className="size-8 animate-spin" />
